@@ -304,6 +304,7 @@
     .project-media:hover .phones img:nth-child(1), .project-media:focus-visible .phones img:nth-child(1) { transform: translate(8%, 7%) rotate(-8deg) scale(0.86); }
     .project-media:hover .phones img:nth-child(2), .project-media:focus-visible .phones img:nth-child(2) { transform: translateY(-10px); }
     .project-media:hover .phones img:nth-child(3), .project-media:focus-visible .phones img:nth-child(3) { transform: translate(-8%, 7%) rotate(8deg) scale(0.86); }
+    .phones img:only-child, .project-media:hover .phones img:only-child { transform: none; }
     .project-media--cover { padding: 0; }
     .project-media--cover .phones { position: absolute; inset: 0; }
     .project-media--cover .phones img { width: 100%; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; transform: none; }
@@ -330,6 +331,7 @@
     .badge { background: var(--text); color: var(--bg); border-radius: 100px; padding: 2px 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
     .project-name { font-family: var(--display); font-weight: 700; font-size: clamp(28px, 3.2vw, 38px); line-height: 1.05; letter-spacing: -0.015em; margin-bottom: 12px; }
     .project-intent { font-size: 17px; line-height: 1.55; margin-bottom: 16px; }
+    .project-problem { font-size: 15px; line-height: 1.6; color: var(--muted); margin-bottom: 16px; }
     .project-points { display: grid; gap: 8px; margin-bottom: 20px; font-size: 15px; color: var(--muted); }
     .project-points li { position: relative; padding-left: 22px; }
     .project-points li::before { content: ''; position: absolute; left: 1px; top: 0.78em; width: 10px; height: 2px; background: var(--text); }
@@ -657,7 +659,131 @@
 
       <div class="projects">
 
-        <!-- /01 Pinne -->
+        <!-- /01 Enprive -->
+        <article class="project reveal" id="enprive" aria-labelledby="enprive-title" style="--accent:#1f9e8f">
+          <a class="project-media" href="assets/projects/enprive/home.webp" data-gallery aria-label="Open Enprive screenshots (5)">
+            <span class="phones">
+              <img src="assets/projects/enprive/home-600.webp" width="268" height="600" alt="" loading="lazy" decoding="async">
+              <img src="assets/projects/enprive/quote-600.webp" width="268" height="600" alt="" loading="lazy" decoding="async">
+              <img src="assets/projects/enprive/ask-maker-600.webp" width="268" height="600" alt="" loading="lazy" decoding="async">
+            </span>
+            <span class="media-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg>5 screens</span>
+          </a>
+          <ul class="gallery-src" hidden>
+            <li><a href="assets/projects/enprive/home.webp" data-thumb="assets/projects/enprive/home-600.webp" data-w="535" data-h="1200">Home: check an installed app, paste a policy or its web link, and your reviews stay on the phone.</a></li>
+            <li><a href="assets/projects/enprive/consent.webp" data-thumb="assets/projects/enprive/consent-600.webp" data-w="535" data-h="1200">You choose: see exactly what would be sent, with personal details hidden, then stay on the phone or allow one cloud check.</a></li>
+            <li><a href="assets/projects/enprive/quote.webp" data-thumb="assets/projects/enprive/quote-600.webp" data-w="535" data-h="1200">The exact sentence from the policy, checked word for word, with a plain-language note and what the phone allows.</a></li>
+            <li><a href="assets/projects/enprive/ask-maker.webp" data-thumb="assets/projects/enprive/ask-maker-600.webp" data-w="535" data-h="1200">Ask the app maker: a polite email draft built from the policy’s own words. You edit it and send it yourself.</a></li>
+            <li><a href="assets/projects/enprive/alerts.webp" data-thumb="assets/projects/enprive/alerts-600.webp" data-w="535" data-h="1200">What changed: a saved app updated and now asks for new permissions, shown as before and now.</a></li>
+          </ul>
+          <div class="project-body">
+            <p class="project-meta"><span class="num">/01</span><span>Nov 2026</span><span>Solo build</span><span class="badge">Latest</span></p>
+            <h3 class="project-name" id="enprive-title">Enprive</h3>
+            <p class="project-intent">Know what an app wants from your child before you tap “Agree”.</p>
+            <p class="project-problem">Learning apps and games ask for things like a child’s location, microphone or contacts, and explain why in privacy policies that are long and full of legal words. Most parents and teachers tap “Agree” without reading them. Enprive reads the policy for you and explains it in plain language, with proof.</p>
+            <ul class="project-points">
+              <li>Shows the exact sentence in the policy behind every point, and says “not found” when something is missing. It never calls an app “safe”.</li>
+              <li>Puts what the policy says next to what the phone actually lets the app do, so gaps are easy to see.</li>
+              <li>Works on the phone with no internet. Before anything goes to the cloud, it shows what would be sent, hides personal details and asks first.</li>
+              <li>Drafts a polite email to the app maker with your questions. You read it and send it yourself.</li>
+              <li>Tells you when an app you saved later asks for a new permission, and has short lessons in 12 languages.</li>
+            </ul>
+            <dl class="project-facts">
+              <div><dt>Role</dt><dd>Everything: product, design, Android app and lessons</dd></div>
+              <div><dt>Built for</dt><dd>Google #BuildHybridAI 2026 hackathon (entry for the 30 Nov 2026 deadline)</dd></div>
+              <div><dt>Status</dt><dd>Open source, with a signed Android download (v1.0.0) tested on an emulator. Cloud checks need a Google Play install. Screens use a made-up demo app.</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Tech stack">
+              <li>Flutter</li><li>Kotlin</li><li>Gemini (Firebase AI Logic)</li><li>Firebase App Check</li><li>SQLite</li>
+            </ul>
+            <p class="project-links">
+              <a class="link-btn primary" href="https://github.com/MI-TECHDLIN/enprive" target="_blank" rel="noopener">Code on GitHub</a>
+              <a class="link-btn" href="https://github.com/MI-TECHDLIN/enprive/releases/tag/v1.0.0" target="_blank" rel="noopener">Download APK</a>
+              <a class="link-btn" href="https://youtu.be/znzfDOz9GXA" target="_blank" rel="noopener">Watch demo</a>
+            </p>
+          </div>
+        </article>
+
+        <!-- /02 TankLoop -->
+        <article class="project reveal" id="tankloop" aria-labelledby="tankloop-title" style="--accent:#0e7a6e">
+          <a class="project-media" href="assets/projects/tankloop/verify.webp" data-gallery aria-label="Open the TankLoop screen">
+            <span class="phones">
+              <img src="assets/projects/tankloop/verify-600.webp" width="287" height="600" alt="" loading="lazy" decoding="async">
+            </span>
+            <span class="media-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg>Public screen</span>
+          </a>
+          <ul class="gallery-src" hidden>
+            <li><a href="assets/projects/tankloop/verify.webp" data-thumb="assets/projects/tankloop/verify-600.webp" data-w="574" data-h="1200">Public record: scan the QR code at a water point, or type its code, to open its dated record. No sign-in needed.</a></li>
+          </ul>
+          <div class="project-body">
+            <p class="project-meta"><span class="num">/02</span><span>Nov 2026</span><span>Solo build</span></p>
+            <h3 class="project-name" id="tankloop-title">TankLoop</h3>
+            <p class="project-intent">When a water problem is reported, make sure someone owns it, and show proof it was fixed.</p>
+            <p class="project-problem">Places that run their own water supply, such as a campus, often keep track of problems in notebooks, chat messages and people’s memory. A leak is noticed and nobody is responsible. A repair is marked “done” and nobody checks. Residents hear “it’s fine” with no date and no proof. TankLoop keeps one shared record, so every claim has a name, a date and evidence behind it.</p>
+            <ul class="project-points">
+              <li>Staff log what they see on a phone, even without internet. It syncs when the signal returns.</li>
+              <li>Water samples are tracked from collection to the lab result, so you know who handled them.</li>
+              <li>Each problem is given to a named person, and it only closes after a follow-up check confirms the fix.</li>
+              <li>Anyone can scan a QR code at a water point for a dated public record, with no account. It also says what is missing or out of date.</li>
+              <li>It is not a sensor or a lab, and it never says water is “safe”.</li>
+            </ul>
+            <dl class="project-facts">
+              <div><dt>Role</dt><dd>Everything: product, Android and web apps, and the backend</dd></div>
+              <div><dt>Built for</dt><dd>Xylem Global Student Innovation Challenge 2026, Water Quality track</dd></div>
+              <div><dt>Status</dt><dd>Working prototype with a live web portal and an Android app. Demo data is simulated.</dd></div>
+            </dl>
+            <ul class="tags" aria-label="Tech stack">
+              <li>Flutter</li><li>Dart</li><li>Supabase</li><li>Riverpod</li><li>SQLite (offline sync)</li>
+            </ul>
+            <p class="project-links">
+              <a class="link-btn primary" href="https://github.com/MI-TECHDLIN/tankloop" target="_blank" rel="noopener">Code on GitHub</a>
+              <a class="link-btn" href="https://tankloop.pages.dev" target="_blank" rel="noopener">Open the portal</a>
+              <a class="link-btn" href="https://github.com/MI-TECHDLIN/tankloop/releases/latest" target="_blank" rel="noopener">Download APK</a>
+            </p>
+          </div>
+        </article>
+
+        <!-- /03 Soro -->
+        <article class="project project--wide reveal" id="soro" aria-labelledby="soro-title" style="--accent:#c31e49">
+          <a class="project-media project-media--banner" href="assets/projects/soro/banner.webp" data-gallery aria-label="Open Soro screens (5)">
+            <img src="assets/projects/soro/banner-640.webp" srcset="assets/projects/soro/banner-640.webp 640w, assets/projects/soro/banner.webp 1280w" sizes="(max-width: 1120px) 100vw, 1016px" width="640" height="380" alt="" loading="lazy" decoding="async">
+            <span class="media-hint" aria-hidden="true"><svg><use href="#i-expand"/></svg>5 screens</span>
+          </a>
+          <ul class="gallery-src" hidden>
+            <li><a href="assets/projects/soro/banner.webp" data-thumb="assets/projects/soro/banner-640.webp" data-w="1280" data-h="760">Design: the notebook page. The tutor writes in red, the student in blue, and key words show in English and Yorùbá.</a></li>
+            <li><a href="assets/projects/soro/start.webp" data-thumb="assets/projects/soro/start.webp" data-w="560" data-h="720">Design, start screen: say your problem out loud or pick a topic, in English with Yorùbá support.</a></li>
+            <li><a href="assets/projects/soro/tutor.webp" data-thumb="assets/projects/soro/tutor-640.webp" data-w="1280" data-h="540">Design: the voice button and the tutor’s mood as it listens, thinks, speaks and hands the turn back.</a></li>
+            <li><a href="assets/projects/soro/check.webp" data-thumb="assets/projects/soro/check-640.webp" data-w="960" data-h="460">Design: a short check to do alone. No multiple choice, and a guiding question instead of the answer if you miss.</a></li>
+            <li><a href="assets/projects/soro/result.webp" data-thumb="assets/projects/soro/result-640.webp" data-w="1280" data-h="460">Design: a celebration when both answers are found, and a personal list of the words learned.</a></li>
+          </ul>
+          <div class="project-body">
+            <div class="project-main">
+              <p class="project-meta"><span class="num">/03</span><span>Nov 2026</span><span>Team of two</span></p>
+              <h3 class="project-name" id="soro-title">Soro</h3>
+              <p class="project-intent">A patient maths tutor you can talk to, that helps you work out the answer yourself.</p>
+              <p class="project-problem">Not every student has a tutor to sit with them when an idea does not click, and many apps just show the answer. Soro (<em>sọ̀rọ̀</em> is Yorùbá for “to speak”) talks with the student in English, with Yorùbá support, and writes the working on a notebook page one step at a time. It asks the next question instead of giving the answer, and explains hard ideas with everyday examples, like a ball’s path or a danfo skidding on a wet road.</p>
+              <ul class="project-points">
+                <li>Say it, type it, or write it with a stylus. Soro answers out loud and in captions.</li>
+                <li>The tutor writes in red and the student in blue. Where the next step goes, the tutor leaves a blank for the student to fill.</li>
+                <li>Key words appear in English and Yorùbá, and you can tap to hear them.</li>
+                <li>A short “do one on your own” check with no hints, then a personal list of the words you learned.</li>
+                <li>Clear messages when the connection is weak, and a teacher view (sample data for now).</li>
+              </ul>
+            </div>
+            <div class="project-side">
+              <dl class="project-facts">
+                <div><dt>Role</dt><dd>App and design, with a teammate on the tutor and server</dd></div>
+                <div><dt>Built for</dt><dd>Ogun Digital Summit 2026 hackathon</dd></div>
+                <div><dt>Status</dt><dd>Hackathon build. The screens shown are design boards. The code is in a teammate’s private repository, so there is no code link.</dd></div>
+              </dl>
+              <ul class="tags" aria-label="Tech stack">
+                <li>Flutter (web)</li><li>LiveKit</li><li>Gemini</li><li>Groq Whisper</li><li>Spitch voices</li><li>Nobus Cloud</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- /04 Pinne -->
         <article class="project project--wide reveal" id="pinne" aria-labelledby="pinne-title" style="--accent:#7c5cff">
           <a class="project-media project-media--banner" href="assets/projects/pinne/banner.webp" data-gallery aria-label="Open Pinne screenshots (7)">
             <img src="assets/projects/pinne/banner-640.webp" srcset="assets/projects/pinne/banner-640.webp 640w, assets/projects/pinne/banner.webp 1280w" sizes="(max-width: 1120px) 100vw, 1016px" width="640" height="320" alt="" loading="lazy" decoding="async">
@@ -674,7 +800,7 @@
           </ul>
           <div class="project-body">
             <div class="project-main">
-              <p class="project-meta"><span class="num">/01</span><span>Oct 2026</span><span>Solo build</span><span class="badge">Latest</span></p>
+              <p class="project-meta"><span class="num">/04</span><span>Oct 2026</span><span>Solo build</span></p>
               <h3 class="project-name" id="pinne-title">Pinne</h3>
               <p class="project-intent">Saved posts turn into a graveyard. Pinne gives everything you save one calm home, keeps the reason you saved it, and brings it back when it would actually help.</p>
               <ul class="project-points">
@@ -699,7 +825,7 @@
           </div>
         </article>
 
-        <!-- /02 Kora -->
+        <!-- /05 Kora -->
         <article class="project project--wide reveal" id="kora" aria-labelledby="kora-title" style="--accent:#8b5cf6">
           <a class="project-media project-media--banner" href="assets/projects/kora/banner.webp" data-gallery aria-label="Open Kora screenshots (6)">
             <img src="assets/projects/kora/banner-600.webp" srcset="assets/projects/kora/banner-600.webp 600w, assets/projects/kora/banner.webp 1200w" sizes="(max-width: 1120px) 100vw, 1016px" width="600" height="315" alt="" loading="lazy" decoding="async">
@@ -715,7 +841,7 @@
           </ul>
           <div class="project-body">
             <div class="project-main">
-              <p class="project-meta"><span class="num">/02</span><span>Sep 2026</span><span>Team of three</span></p>
+              <p class="project-meta"><span class="num">/05</span><span>Sep 2026</span><span>Team of three</span></p>
               <h3 class="project-name" id="kora-title">Kora</h3>
               <p class="project-intent">A voice agentic co-rider for logistics riders. Riders talk instead of tapping, and Kora handles the next stop, the route and new order offers, then answers out loud so their eyes stay on the road.</p>
               <ul class="project-points">
@@ -742,7 +868,7 @@
           </div>
         </article>
 
-        <!-- /03 Ajo -->
+        <!-- /06 Ajo -->
         <article class="project reveal" id="ajo" aria-labelledby="ajo-title" style="--accent:#1f9d55">
           <a class="project-media" href="assets/projects/ajo/home.webp" data-gallery aria-label="Open Ajo screenshots (5)">
             <span class="phones">
@@ -760,7 +886,7 @@
             <li><a href="assets/projects/ajo/ajo-ai.webp" data-thumb="assets/projects/ajo/ajo-ai-600.webp" data-w="555" data-h="1200">Ajo AI reads the circle’s ledger and explains it in English or Pidgin. It can’t move money.</a></li>
           </ul>
           <div class="project-body">
-            <p class="project-meta"><span class="num">/03</span><span>Oct 2026</span><span>Team project</span></p>
+            <p class="project-meta"><span class="num">/06</span><span>Oct 2026</span><span>Team project</span></p>
             <h3 class="project-name" id="ajo-title">Ajo</h3>
             <p class="project-intent">Ajo (esusu) savings circles run on trust and memory. This app gives the whole circle one honest ledger: who has paid, whose turn it is, and why a payout is on hold. Ajo AI explains it in English or Pidgin.</p>
             <dl class="project-facts">
@@ -777,7 +903,7 @@
           </div>
         </article>
 
-        <!-- /04 OneAquaHealth -->
+        <!-- /07 OneAquaHealth -->
         <article class="project reveal" id="oneaquahealth" aria-labelledby="oah-title" style="--accent:#0f7c86">
           <a class="project-media" href="assets/projects/oneaquahealth/map.webp" data-gallery aria-label="Open OneAquaHealth screenshots (6)">
             <span class="phones">
@@ -796,7 +922,7 @@
             <li><a href="assets/projects/oneaquahealth/profile.webp" data-thumb="assets/projects/oneaquahealth/profile-600.webp" data-w="561" data-h="1200">Profile: a fictional demo account with its season totals.</a></li>
           </ul>
           <div class="project-body">
-            <p class="project-meta"><span class="num">/04</span><span>Oct 2026</span><span>Design + build</span></p>
+            <p class="project-meta"><span class="num">/07</span><span>Oct 2026</span><span>Design + build</span></p>
             <h3 class="project-name" id="oah-title">OneAquaHealth</h3>
             <p class="project-intent">Urban streams need more eyes on them. I redesigned the OneAquaHealth citizen-science app so anyone can check a stream, one plain-language question at a time, and send researchers evidence they can use. Drafts survive a bad signal, it speaks 18 languages, and questions can be read aloud.</p>
             <dl class="project-facts">
@@ -814,7 +940,7 @@
           </div>
         </article>
 
-        <!-- /05 EasyBirth -->
+        <!-- /08 EasyBirth -->
         <article class="project reveal" id="easybirth" aria-labelledby="easybirth-title" style="--accent:#2f8f5b">
           <a class="project-media" href="assets/projects/easybirth/triage.webp" data-gallery aria-label="Open EasyBirth screenshots (4)">
             <span class="phones">
@@ -831,7 +957,7 @@
             <li><a href="assets/projects/easybirth/triage.webp" data-thumb="assets/projects/easybirth/triage-600.webp" data-w="564" data-h="1200">Result: high risk, go to your health centre now, with buttons to find one or call a health worker.</a></li>
           </ul>
           <div class="project-body">
-            <p class="project-meta"><span class="num">/05</span><span>Jul 2026</span><span>Team project</span></p>
+            <p class="project-meta"><span class="num">/08</span><span>Jul 2026</span><span>Team project</span></p>
             <h3 class="project-name" id="easybirth-title">EasyBirth</h3>
             <p class="project-intent">Every mother deserves to know when to ask for help. EasyBirth lets pregnant women describe symptoms by voice in Hausa, Yoruba, Igbo or Pidgin, then shows how urgent it is and where to go for care.</p>
             <dl class="project-facts">
@@ -848,7 +974,7 @@
           </div>
         </article>
 
-        <!-- /06 Konet -->
+        <!-- /09 Konet -->
         <article class="project reveal" id="konet" aria-labelledby="konet-title" style="--accent:#4f46e5">
           <a class="project-media project-media--cover" href="assets/projects/konet/banner.webp" data-gallery aria-label="Open the Konet banner">
             <span class="phones">
@@ -860,7 +986,7 @@
             <li><a href="assets/projects/konet/banner.webp" data-thumb="assets/projects/konet/banner-800.webp" data-w="1600" data-h="900">Konet: a quiet place to talk to the people you love. The chat list beside the sign-up screen.</a></li>
           </ul>
           <div class="project-body">
-            <p class="project-meta"><span class="num">/06</span><span>Jul 2026</span><span>Solo build</span></p>
+            <p class="project-meta"><span class="num">/09</span><span>Jul 2026</span><span>Solo build</span></p>
             <h3 class="project-name" id="konet-title">Konet</h3>
             <p class="project-intent">A quiet place to talk to the people you love. Instead of swapping phone numbers, you share a personal code, and friends add it to start chatting. Pin the chats that matter and search the rest.</p>
             <dl class="project-facts">
@@ -878,7 +1004,7 @@
           </div>
         </article>
 
-        <!-- /07 Drim AI -->
+        <!-- /10 Drim AI -->
         <article class="project reveal" id="drim-ai" aria-labelledby="drim-title" style="--accent:#e9a178">
           <a class="project-media" href="assets/projects/drim-ai/quiz.webp" data-gallery aria-label="Open Drim AI screenshots (4)">
             <span class="phones">
@@ -895,7 +1021,7 @@
             <li><a href="assets/projects/drim-ai/momentum.webp" data-thumb="assets/projects/drim-ai/momentum-600.webp" data-w="555" data-h="1200">Activity: a momentum map of the last 12 weeks, with the current streak.</a></li>
           </ul>
           <div class="project-body">
-            <p class="project-meta"><span class="num">/07</span><span>Jun 2026</span><span>Solo build</span></p>
+            <p class="project-meta"><span class="num">/10</span><span>Jun 2026</span><span>Solo build</span></p>
             <h3 class="project-name" id="drim-title">Drim AI</h3>
             <p class="project-intent">Most students never get a career counsellor. Drim AI walks them through a five-minute self-discovery journey and turns it into career matches, each with a step-by-step roadmap, then shows how much their confidence grew.</p>
             <dl class="project-facts">
@@ -913,7 +1039,7 @@
           </div>
         </article>
 
-        <!-- /08 Flowo -->
+        <!-- /11 Flowo -->
         <article class="project reveal" id="flowo" aria-labelledby="flowo-title" style="--accent:#a78bfa">
           <a class="project-media" href="assets/projects/flowo/ranking.webp" data-gallery aria-label="Open Flowo screenshots (4)">
             <span class="phones">
@@ -930,7 +1056,7 @@
             <li><a href="assets/projects/flowo/focus.webp" data-thumb="assets/projects/flowo/focus-600.webp" data-w="561" data-h="1200">Focus timer: a session for the task you are working on.</a></li>
           </ul>
           <div class="project-body">
-            <p class="project-meta"><span class="num">/08</span><span>May 2026</span><span>Solo build</span></p>
+            <p class="project-meta"><span class="num">/11</span><span>May 2026</span><span>Solo build</span></p>
             <h3 class="project-name" id="flowo-title">Flowo</h3>
             <p class="project-intent">Decision fatigue kills to-do lists. Flowo re-ranks your day by importance and priority, suggests what to do first and gives each task a focus session. Inspired by the to-do book I kept for my daily routine.</p>
             <dl class="project-facts">
@@ -958,7 +1084,7 @@
         </div>
         <ul class="more-list">
           <li class="more-item reveal">
-            <span class="num">/09</span>
+            <span class="num">/12</span>
             <div>
               <h4 class="more-name">Hustle <span class="more-role">Lead Mobile Engineer</span></h4>
               <p class="more-desc">A hyper-local job platform for Nigeria’s informal workers: a live map of jobs nearby, a trust score built from ratings and completed jobs, and Squad escrow so pay is released when the work is done.</p>
@@ -967,7 +1093,7 @@
             <p class="more-status"><a href="https://github.com/olowolayemogoodness-crypto/hustle" target="_blank" rel="noopener">Code on GitHub</a></p>
           </li>
           <li class="more-item reveal">
-            <span class="num">/10</span>
+            <span class="num">/13</span>
             <div>
               <h4 class="more-name">Trayse</h4>
               <p class="more-desc">A campus lost-and-found: report and find lost items, and connect with campus allies who can help.</p>
@@ -976,7 +1102,7 @@
             <p class="more-status">Private repository</p>
           </li>
           <li class="more-item reveal">
-            <span class="num">/11</span>
+            <span class="num">/14</span>
             <div>
               <h4 class="more-name">KOstream</h4>
               <p class="more-desc">Monitors live streams across several platforms in real time, for streamers and the people who manage them.</p>
@@ -985,7 +1111,7 @@
             <p class="more-status">Private repository</p>
           </li>
           <li class="more-item reveal">
-            <span class="num">/12</span>
+            <span class="num">/15</span>
             <div>
               <h4 class="more-name">Curre</h4>
               <p class="more-desc">A Flutter focus app that flips Atomic Habits: instead of making good habits obvious, it makes distractions invisible by hiding disruptive apps during the focus periods you set.</p>
@@ -1053,6 +1179,9 @@
       <div class="hack reveal">
         <h3 class="sub-title">Hackathon builds · 2026</h3>
         <ol class="hack-list">
+          <li><span class="hack-date">Nov</span><p class="hack-row"><span class="hack-event">Google #BuildHybridAI 2026<span class="hack-note">Solo</span></span><a href="#enprive">Enprive</a></p></li>
+          <li><span class="hack-date">Nov</span><p class="hack-row"><span class="hack-event">Ogun Digital Summit 2026 Hackathon<span class="hack-note">Team</span></span><a href="#soro">Soro</a></p></li>
+          <li><span class="hack-date">Nov</span><p class="hack-row"><span class="hack-event">Xylem Global Student Innovation Challenge<span class="hack-note">Water Quality track, solo</span></span><a href="#tankloop">TankLoop</a></p></li>
           <li><span class="hack-date">Oct</span><p class="hack-row"><span class="hack-event">Serverpod “Build Something Real”<span class="hack-note">Solo</span></span><a href="#pinne">Pinne</a></p></li>
           <li><span class="hack-date">Oct</span><p class="hack-row"><span class="hack-event">TINC26 × BMONI Hackathon<span class="hack-note">Team</span></span><a href="#ajo">Ajo</a></p></li>
           <li><span class="hack-date">Oct</span><p class="hack-row"><span class="hack-event">IEEE OneAquaHealth Hackathon<span class="hack-note">App UI/UX, Citizen Science UX track</span></span><a href="#oneaquahealth">OneAquaHealth</a></p></li>
